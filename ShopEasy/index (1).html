@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEasy — Shop Smarter. Live Better.</title>
+<meta name="description" content="ShopEasy is a modern e-commerce store for electronics, fashion, footwear, and more — great prices, secure checkout, fast delivery.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛍️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand"><span class="bag-icon">🛍️</span>Shop<span>Easy</span></a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html" class="active">Home</a>
+      <a href="pages/products.html">Products</a>
+      <a href="pages/categories.html">Categories</a>
+      <a href="pages/about.html">About</a>
+      <a href="pages/contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn search-toggle" aria-label="Search">🔍</button>
+      <a class="icon-btn" href="pages/products.html?wishlist=1" aria-label="Wishlist">♡<span class="count wish-count">0</span></a>
+      <a class="icon-btn cart-toggle" href="pages/cart.html" aria-label="Cart">🛒<span class="count cart-count">0</span></a>
+      <div class="account-wrap">
+        <button class="icon-btn account-btn" aria-label="Account">👤</button>
+        <div class="account-menu"></div>
+      </div>
+      <button class="icon-btn hamburger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+
+  <div class="search-flyout">
+    <form>
+      <input type="text" placeholder="Search for laptops, shoes, watches…" aria-label="Search products">
+      <button class="btn btn-primary btn-sm" type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<div class="mobile-drawer">
+  <div class="drawer-top">
+    <span class="brand" style="font-size:19px">🛍️ Shop<span>Easy</span></span>
+    <button class="close-btn" aria-label="Close menu">✕</button>
+  </div>
+  <a href="index.html">Home</a>
+  <a href="pages/products.html">Products</a>
+  <a href="pages/categories.html">Categories</a>
+  <a href="pages/about.html">About</a>
+  <a href="pages/contact.html">Contact</a>
+  <a href="pages/cart.html">Cart</a>
+</div>
+<div class="scrim"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="tag-label on-dark">NEW COLLECTION 2026</span>
+      <h1>Shop Smarter. <br>Live <em>Better.</em></h1>
+      <p>Discover premium products, unbeatable prices, and everything you need — all in one easy store.</p>
+      <div class="hero-actions">
+        <a href="pages/products.html" class="btn btn-primary">Shop Now</a>
+        <a href="pages/categories.html" class="btn btn-outline on-dark">Explore Categories</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>50K+</strong><span>Happy customers</span></div>
+        <div><strong>10K+</strong><span>Products</span></div>
+        <div><strong>4.8★</strong><span>Average rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Person carrying ShopEasy shopping bags">
+      </div>
+      <div class="float-card f1"><span class="fc-emoji">🚚</span><div><div class="fc-title">Free delivery</div><div class="fc-sub">On orders above ₹999</div></div></div>
+      <div class="float-card f2"><span class="fc-emoji">⭐</span><div><div class="fc-title">4.8/5 rating</div><div class="fc-sub">From 50,000+ orders</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROMO STRIP ================= -->
+<section class="promo">
+  <div class="container promo-grid">
+    <div class="promo-card"><div class="promo-icon">🔥</div><div><h4>Flash Sale</h4><p>Up to 50% off, today only</p></div></div>
+    <div class="promo-card"><div class="promo-icon">🚚</div><div><h4>Free Delivery</h4><p>On orders above ₹999</p></div></div>
+    <div class="promo-card"><div class="promo-icon">🔒</div><div><h4>Secure Shopping</h4><p>100% safe & encrypted checkout</p></div></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="tag-label">CATEGORY-2026</span>
+        <h2>Shop by Category</h2>
+        <p>Eight curated worlds — from your desk setup to your next weekend getaway.</p>
+      </div>
+      <a href="pages/categories.html" class="btn btn-outline">View All →</a>
+    </div>
+    <div class="cat-grid" id="categoryGrid"></div>
+  </div>
+</section>
+
+<!-- ================= FEATURED PRODUCTS ================= -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="tag-label">BESTSELLERS</span>
+        <h2>Trending Products</h2>
+        <p>The pieces our customers keep coming back for.</p>
+      </div>
+      <a href="pages/products.html" class="btn btn-outline">Browse All →</a>
+    </div>
+    <div class="product-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="ShopEasy fulfilment warehouse team packing orders">
+    </div>
+    <div class="about-copy reveal">
+      <span class="tag-label">SINCE 2019</span>
+      <h2>Everything you need. One easy store.</h2>
+      <p>ShopEasy brings together quality products, honest prices, and secure payments — backed by a delivery network that gets your order to your door, fast. No clutter, no guesswork, just an easy way to shop.</p>
+      <div class="stat-grid">
+        <div class="stat-box"><strong data-counter="50" data-suffix="K+">0</strong><span>Happy Customers</span></div>
+        <div class="stat-box"><strong data-counter="10" data-suffix="K+">0</strong><span>Products</span></div>
+        <div class="stat-box"><strong data-counter="500" data-suffix="+">0</strong><span>Brands</span></div>
+        <div class="stat-box"><strong data-counter="4.8" data-suffix="/5">0</strong><span>Customer Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="tag-label">TESTIMONIALS</span>
+        <h2>What Our Customers Say</h2>
+      </div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p>"Excellent product quality and very fast delivery. ShopEasy has become my favorite online store."</p>
+        <div class="reviewer"><img src="https://i.pravatar.cc/150?img=12" alt=""><div><strong>Rahul Sharma</strong><span>Delhi, India</span></div></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p>"The cart and checkout are so smooth, and customer support actually replies. Genuinely impressed."</p>
+        <div class="reviewer"><img src="https://i.pravatar.cc/150?img=32" alt=""><div><strong>Priya Nair</strong><span>Bengaluru, India</span></div></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★☆</div>
+        <p>"Great range of electronics at honest prices. My headphones arrived a day early — no complaints."</p>
+        <div class="reviewer"><img src="https://i.pravatar.cc/150?img=51" alt=""><div><strong>Arjun Mehta</strong><span>Pune, India</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="section">
+  <div class="container">
+    <div class="newsletter reveal">
+      <div>
+        <h3>Get the Best Deals in Your Inbox</h3>
+        <p>Subscribe and receive exclusive offers, discounts and new product updates.</p>
+      </div>
+      <form class="nl-form" id="newsletterForm">
+        <input type="email" placeholder="Enter your email address" aria-label="Email address" required>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+    <p class="nl-msg" id="nlMsg" style="text-align:right;max-width:var(--container);margin:10px auto 0;"></p>
+  </div>
+</section>
+
+<!-- ================= CONTACT (preview) ================= -->
+<section class="section section-alt" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="tag-label">GET IN TOUCH</span>
+      <h2 style="margin-top:12px;">We'd love to hear from you</h2>
+      <p style="color:var(--text-soft); margin-top:12px; max-width:420px;">Questions about an order, a product, or a return? Reach out — our team replies within a day.</p>
+      <div class="contact-info-list">
+        <div class="contact-info-item"><div class="ci-icon">📍</div><div><strong>Address</strong><span>142 MG Road, Bengaluru, Karnataka 560001</span></div></div>
+        <div class="contact-info-item"><div class="ci-icon">📞</div><div><strong>Phone</strong><span>+91 98765 43210</span></div></div>
+        <div class="contact-info-item"><div class="ci-icon">📧</div><div><strong>Email</strong><span>support@shopeasy.example</span></div></div>
+        <div class="contact-info-item"><div class="ci-icon">🕐</div><div><strong>Support Hours</strong><span>Mon–Sat, 9:00 AM – 8:00 PM IST</span></div></div>
+      </div>
+      <a href="pages/contact.html" class="btn btn-dark" style="margin-top:24px;">Full Contact Page →</a>
+    </div>
+    <div class="form-card reveal">
+      <h4 style="margin-bottom:18px;">Send us a message</h4>
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="field"><label for="cf-name">Name</label><input type="text" id="cf-name"><span class="field-error">Please enter your name.</span></div>
+          <div class="field"><label for="cf-email">Email</label><input type="email" id="cf-email"><span class="field-error">Please enter a valid email.</span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="cf-phone">Phone</label><input type="tel" id="cf-phone"></div>
+          <div class="field"><label for="cf-subject">Subject</label><input type="text" id="cf-subject"></div>
+        </div>
+        <div class="field full"><label for="cf-message">Message</label><textarea id="cf-message"></textarea><span class="field-error">Please enter a message.</span></div>
+        <button class="btn btn-primary btn-block" type="submit">Send Message</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand">🛍️ Shop<span>Easy</span></span>
+      <p>Quality products, honest prices, and reliable delivery — everything you need, in one easy store.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Twitter/X">X</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <a href="index.html">Home</a>
+      <a href="pages/products.html">Products</a>
+      <a href="pages/categories.html">Categories</a>
+      <a href="pages/about.html">About</a>
+      <a href="pages/contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Customer Service</h5>
+      <a href="pages/contact.html">Help Center</a>
+      <a href="pages/contact.html">Shipping</a>
+      <a href="pages/cart.html">Returns</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+    </div>
+    <div class="footer-col">
+      <h5>Follow Us</h5>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Twitter/X</a>
+      <a href="#">YouTube</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> ShopEasy. All Rights Reserved.</span>
+    <span>Built with HTML, CSS &amp; JavaScript</span>
+  </div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="cart-drawer">
+  <div class="cd-head"><h3>Your Cart</h3><button class="close-btn" aria-label="Close cart">✕</button></div>
+  <div class="cd-items"></div>
+  <div class="cd-summary"></div>
+</div>
+
+<!-- ================= LOGIN / SIGN UP MODAL ================= -->
+<div class="login-modal" id="loginModal">
+  <div class="login-modal-card">
+    <button class="login-modal-close" aria-label="Close">✕</button>
+
+    <span class="tag-label login-modal-eyebrow">MEMBERS GET MORE</span>
+
+    <div class="auth-tabs">
+      <button type="button" data-tab="login" class="active">Log In</button>
+      <button type="button" data-tab="signup">Create Account</button>
+    </div>
+
+    <div class="auth-panel active" id="lm-panel-login">
+      <h1>Welcome back</h1>
+      <p class="sub">Log in to continue to your ShopEasy account.</p>
+      <form id="lmLoginForm" novalidate>
+        <div class="field"><label for="lm-li-email">Email</label><input type="email" id="lm-li-email"><span class="field-error">Please enter a valid email.</span></div>
+        <div class="field"><label for="lm-li-password">Password</label><input type="password" id="lm-li-password"><span class="field-error">Please enter your password.</span></div>
+        <div class="auth-meta-row">
+          <label><input type="checkbox" style="width:14px;height:14px;"> Remember me</label>
+          <a href="#" onclick="showToast('Password reset link sent (demo)'); return false;">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Log In</button>
+        <div class="form-msg" id="lmLoginMsg"></div>
+      </form>
+    </div>
+
+    <div class="auth-panel" id="lm-panel-signup">
+      <h1>Create your account</h1>
+      <p class="sub">Join 50,000+ shoppers who love ShopEasy.</p>
+      <form id="lmSignupForm" novalidate>
+        <div class="field"><label for="lm-su-name">Full name</label><input type="text" id="lm-su-name"><span class="field-error">Please enter your name.</span></div>
+        <div class="field"><label for="lm-su-email">Email</label><input type="email" id="lm-su-email"><span class="field-error">Please enter a valid email.</span></div>
+        <div class="field"><label for="lm-su-password">Password</label><input type="password" id="lm-su-password"><span class="field-error">Use at least 6 characters.</span></div>
+        <div class="field"><label for="lm-su-confirm">Confirm password</label><input type="password" id="lm-su-confirm"><span class="field-error">Passwords don't match.</span></div>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:6px;">Create Account</button>
+        <div class="form-msg" id="lmSignupMsg"></div>
+      </form>
+    </div>
+
+    <div class="auth-divider">or continue with</div>
+    <div class="oauth-row">
+      <button type="button" class="oauth-btn" onclick="showToast('Google sign-in (demo)')">🔵 Google</button>
+      <button type="button" class="oauth-btn" onclick="showToast('Facebook sign-in (demo)')">🔷 Facebook</button>
+    </div>
+
+    <p class="auth-foot" id="lmAuthFoot">New here? <a href="#" data-switch="signup">Create an account</a></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  renderCategoryGrid(document.getElementById("categoryGrid"), "pages/");
+  renderProductGrid(document.getElementById("featuredGrid"), PRODUCTS.slice(0, 8));
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — ShopEasy</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="../index.html" class="brand"><span class="bag-icon">🛍️</span>Shop<span>Easy</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn search-toggle" aria-label="Search">🔍</button>
+      <a class="icon-btn" href="products.html?wishlist=1" aria-label="Wishlist">♡<span class="count wish-count">0</span></a>
+      <a class="icon-btn cart-toggle" href="cart.html" aria-label="Cart">🛒<span class="count cart-count">0</span></a>
+      <div class="account-wrap">
+        <button class="icon-btn account-btn" aria-label="Account">👤</button>
+        <div class="account-menu"></div>
+      </div>
+      <button class="icon-btn hamburger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="search-flyout"><form><input type="text" placeholder="Search for laptops, shoes, watches…" aria-label="Search products"><button class="btn btn-primary btn-sm" type="submit">Search</button></form></div>
+</header>
+
+<div class="mobile-drawer">
+  <div class="drawer-top"><span class="brand" style="font-size:19px">🛍️ Shop<span>Easy</span></span><button class="close-btn" aria-label="Close menu">✕</button></div>
+  <a href="../index.html">Home</a><a href="products.html">Products</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a>
+</div>
+<div class="scrim"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="../index.html">Home</a> / <span>Contact</span></div>
+    <h1>We'd love to hear from you</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="tag-label">GET IN TOUCH</span>
+      <h2 style="margin-top:12px;">Contact information</h2>
+      <p style="color:var(--text-soft); margin-top:12px; max-width:420px;">Questions about an order, a product, or a return? Reach out through any channel below — our team replies within a day.</p>
+      <div class="contact-info-list">
+        <div class="contact-info-item"><div class="ci-icon">📍</div><div><strong>Address</strong><span>142 MG Road, Bengaluru, Karnataka 560001</span></div></div>
+        <div class="contact-info-item"><div class="ci-icon">📞</div><div><strong>Phone</strong><span>+91 98765 43210</span></div></div>
+        <div class="contact-info-item"><div class="ci-icon">📧</div><div><strong>Email</strong><span>support@shopeasy.example</span></div></div>
+        <div class="contact-info-item"><div class="ci-icon">🕐</div><div><strong>Support Hours</strong><span>Mon–Sat, 9:00 AM – 8:00 PM IST</span></div></div>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <h4 style="margin-bottom:18px;">Send us a message</h4>
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="field"><label for="cf-name">Name</label><input type="text" id="cf-name"><span class="field-error">Please enter your name.</span></div>
+          <div class="field"><label for="cf-email">Email</label><input type="email" id="cf-email"><span class="field-error">Please enter a valid email.</span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="cf-phone">Phone</label><input type="tel" id="cf-phone"></div>
+          <div class="field"><label for="cf-subject">Subject</label><input type="text" id="cf-subject"></div>
+        </div>
+        <div class="field full"><label for="cf-message">Message</label><textarea id="cf-message"></textarea><span class="field-error">Please enter a message.</span></div>
+        <button class="btn btn-primary btn-block" type="submit">Send Message</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand"><span class="brand">🛍️ Shop<span>Easy</span></span><p>Quality products, honest prices, and reliable delivery — everything you need, in one easy store.</p><div class="footer-social"><a href="#">IG</a><a href="#">FB</a><a href="#">X</a><a href="#">YT</a></div></div>
+    <div class="footer-col"><h5>Quick Links</h5><a href="../index.html">Home</a><a href="products.html">Products</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h5>Customer Service</h5><a href="contact.html">Help Center</a><a href="contact.html">Shipping</a><a href="cart.html">Returns</a><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a></div>
+    <div class="footer-col"><h5>Follow Us</h5><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Twitter/X</a><a href="#">YouTube</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> ShopEasy. All Rights Reserved.</span><span>Built with HTML, CSS &amp; JavaScript</span></div>
+</footer>
+
+<div class="cart-drawer">
+  <div class="cd-head"><h3>Your Cart</h3><button class="close-btn" aria-label="Close cart">✕</button></div>
+  <div class="cd-items"></div>
+  <div class="cd-summary"></div>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

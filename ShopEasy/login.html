@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — ShopEasy</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .auth-wrap{ min-height: calc(100vh - 76px); display:grid; grid-template-columns: 1fr 1fr; background: var(--paper); }
+  .auth-visual{ position:relative; background: var(--ink); overflow:hidden; display:flex; align-items:flex-end; }
+  .auth-visual img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55; }
+  .auth-visual::before{ content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(11,18,32,.2), rgba(11,18,32,.92)); }
+  .auth-visual-copy{ position:relative; z-index:2; padding: 50px; color:#fff; }
+  .auth-visual-copy h2{ color:#fff; font-size: clamp(1.6rem,3vw,2.1rem); margin-bottom:10px; }
+  .auth-visual-copy p{ color: rgba(255,255,255,.7); max-width:380px; font-size:14.5px; }
+  .auth-form-side{ display:flex; align-items:center; justify-content:center; padding: 50px 30px; }
+  .auth-card{ width:100%; max-width: 400px; }
+  @media (max-width: 900px){ .auth-wrap{ grid-template-columns: 1fr; } .auth-visual{ display:none; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="../index.html" class="brand"><span class="bag-icon">🛍️</span>Shop<span>Easy</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn search-toggle" aria-label="Search">🔍</button>
+      <a class="icon-btn" href="products.html?wishlist=1" aria-label="Wishlist">♡<span class="count wish-count">0</span></a>
+      <a class="icon-btn cart-toggle" href="cart.html" aria-label="Cart">🛒<span class="count cart-count">0</span></a>
+      <div class="account-wrap">
+        <button class="icon-btn account-btn" aria-label="Account">👤</button>
+        <div class="account-menu"></div>
+      </div>
+      <button class="icon-btn hamburger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="search-flyout"><form><input type="text" placeholder="Search for laptops, shoes, watches…" aria-label="Search products"><button class="btn btn-primary btn-sm" type="submit">Search</button></form></div>
+</header>
+
+<div class="mobile-drawer">
+  <div class="drawer-top"><span class="brand" style="font-size:19px">🛍️ Shop<span>Easy</span></span><button class="close-btn" aria-label="Close menu">✕</button></div>
+  <a href="../index.html">Home</a><a href="products.html">Products</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a>
+</div>
+<div class="scrim"></div>
+
+<div class="auth-wrap">
+  <div class="auth-visual">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80" alt="Shopping bags">
+    <div class="auth-visual-copy">
+      <span class="tag-label on-dark">MEMBERS GET MORE</span>
+      <h2 style="margin-top:14px;">Sign in for faster checkout &amp; order tracking</h2>
+      <p>Save your details, track every order, and get early access to flash sales — all from one account.</p>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" class="tab-login active" data-tab="login">Log In</button>
+        <button type="button" class="tab-signup" data-tab="signup">Create Account</button>
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <div class="auth-panel active" id="panel-login">
+        <h1>Welcome back</h1>
+        <p class="sub">Log in to continue to your ShopEasy account.</p>
+        <form id="loginForm" novalidate>
+          <div class="field"><label for="li-email">Email</label><input type="email" id="li-email"><span class="field-error">Please enter a valid email.</span></div>
+          <div class="field"><label for="li-password">Password</label><input type="password" id="li-password"><span class="field-error">Please enter your password.</span></div>
+          <div class="auth-meta-row">
+            <label><input type="checkbox" style="width:14px;height:14px;"> Remember me</label>
+            <a href="#" onclick="showToast('Password reset link sent (demo)'); return false;">Forgot password?</a>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Log In</button>
+          <div class="form-msg" id="loginMsg"></div>
+        </form>
+      </div>
+
+      <!-- SIGNUP PANEL -->
+      <div class="auth-panel" id="panel-signup">
+        <h1>Create your account</h1>
+        <p class="sub">Join 50,000+ shoppers who love ShopEasy.</p>
+        <form id="signupForm" novalidate>
+          <div class="field"><label for="su-name">Full name</label><input type="text" id="su-name"><span class="field-error">Please enter your name.</span></div>
+          <div class="field"><label for="su-email">Email</label><input type="email" id="su-email"><span class="field-error">Please enter a valid email.</span></div>
+          <div class="field"><label for="su-password">Password</label><input type="password" id="su-password"><span class="field-error">Use at least 6 characters.</span></div>
+          <div class="field"><label for="su-confirm">Confirm password</label><input type="password" id="su-confirm"><span class="field-error">Passwords don't match.</span></div>
+          <button class="btn btn-primary btn-block" type="submit" style="margin-top:6px;">Create Account</button>
+          <div class="form-msg" id="signupMsg"></div>
+        </form>
+      </div>
+
+      <div class="auth-divider">or continue with</div>
+      <div class="oauth-row">
+        <button type="button" class="oauth-btn" onclick="showToast('Google sign-in (demo)')">🔵 Google</button>
+        <button type="button" class="oauth-btn" onclick="showToast('Facebook sign-in (demo)')">🔷 Facebook</button>
+      </div>
+
+      <p class="auth-foot" id="authFoot">New here? <a href="#" data-switch="signup">Create an account</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="cart-drawer">
+  <div class="cd-head"><h3>Your Cart</h3><button class="close-btn" aria-label="Close cart">✕</button></div>
+  <div class="cd-items"></div>
+  <div class="cd-summary"></div>
+</div>
+
+<script src="../script.js"></script>
+<script>
+  // Tab switching (Log In <-> Create Account), incl. ?mode=signup deep link
+  function setAuthTab(tab){
+    document.querySelectorAll(".auth-tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.getElementById("panel-login").classList.toggle("active", tab === "login");
+    document.getElementById("panel-signup").classList.toggle("active", tab === "signup");
+    document.getElementById("authFoot").innerHTML = tab === "login"
+      ? `New here? <a href="#" data-switch="signup">Create an account</a>`
+      : `Already have an account? <a href="#" data-switch="login">Log in</a>`;
+    document.getElementById("authFoot").querySelector("a").addEventListener("click", (e) => { e.preventDefault(); setAuthTab(e.target.dataset.switch); });
+  }
+  document.querySelectorAll(".auth-tabs button").forEach(b => b.addEventListener("click", () => setAuthTab(b.dataset.tab)));
+  document.getElementById("authFoot").querySelector("a").addEventListener("click", (e) => { e.preventDefault(); setAuthTab(e.target.dataset.switch); });
+  if(new URLSearchParams(location.search).get("mode") === "signup") setAuthTab("signup");
+
+  // LOGIN
+  document.getElementById("loginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("li-email");
+    const password = document.getElementById("li-password");
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    [email, password].forEach(f => f.closest(".field").classList.remove("invalid"));
+    let valid = true;
+    if(!emailRe.test(email.value.trim())){ email.closest(".field").classList.add("invalid"); valid = false; }
+    if(!password.value.trim()){ password.closest(".field").classList.add("invalid"); valid = false; }
+    const msg = document.getElementById("loginMsg");
+    if(!valid){ msg.textContent = "Please fix the highlighted fields."; msg.className = "form-msg show err"; return; }
+    const name = email.value.split("@")[0].replace(/[._]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    AuthStore.setUser({ name, email: email.value.trim() });
+    msg.textContent = "Logged in! Redirecting…";
+    msg.className = "form-msg show ok";
+    showToast(`Welcome back, ${name}!`);
+    setTimeout(() => { window.location.href = "../index.html"; }, 700);
+  });
+
+  // SIGN UP
+  document.getElementById("signupForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("su-name");
+    const email = document.getElementById("su-email");
+    const pass = document.getElementById("su-password");
+    const confirm = document.getElementById("su-confirm");
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    [name, email, pass, confirm].forEach(f => f.closest(".field").classList.remove("invalid"));
+    let valid = true;
+    if(!name.value.trim()){ name.closest(".field").classList.add("invalid"); valid = false; }
+    if(!emailRe.test(email.value.trim())){ email.closest(".field").classList.add("invalid"); valid = false; }
+    if(pass.value.length < 6){ pass.closest(".field").classList.add("invalid"); valid = false; }
+    if(confirm.value !== pass.value || !confirm.value){ confirm.closest(".field").classList.add("invalid"); valid = false; }
+    const msg = document.getElementById("signupMsg");
+    if(!valid){ msg.textContent = "Please fix the highlighted fields."; msg.className = "form-msg show err"; return; }
+    AuthStore.setUser({ name: name.value.trim(), email: email.value.trim() });
+    msg.textContent = "Account created! Redirecting…";
+    msg.className = "form-msg show ok";
+    showToast(`Welcome to ShopEasy, ${name.value.trim().split(" ")[0]}!`);
+    setTimeout(() => { window.location.href = "../index.html"; }, 700);
+  });
+
+  // If already logged in, bounce straight back home
+  if(AuthStore.getUser()){ window.location.href = "../index.html"; }
+</script>
+</body>
+</html>

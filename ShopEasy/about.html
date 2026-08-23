@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — ShopEasy</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="../index.html" class="brand"><span class="bag-icon">🛍️</span>Shop<span>Easy</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="categories.html">Categories</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn search-toggle" aria-label="Search">🔍</button>
+      <a class="icon-btn" href="products.html?wishlist=1" aria-label="Wishlist">♡<span class="count wish-count">0</span></a>
+      <a class="icon-btn cart-toggle" href="cart.html" aria-label="Cart">🛒<span class="count cart-count">0</span></a>
+      <div class="account-wrap">
+        <button class="icon-btn account-btn" aria-label="Account">👤</button>
+        <div class="account-menu"></div>
+      </div>
+      <button class="icon-btn hamburger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="search-flyout"><form><input type="text" placeholder="Search for laptops, shoes, watches…" aria-label="Search products"><button class="btn btn-primary btn-sm" type="submit">Search</button></form></div>
+</header>
+
+<div class="mobile-drawer">
+  <div class="drawer-top"><span class="brand" style="font-size:19px">🛍️ Shop<span>Easy</span></span><button class="close-btn" aria-label="Close menu">✕</button></div>
+  <a href="../index.html">Home</a><a href="products.html">Products</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a>
+</div>
+<div class="scrim"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="../index.html">Home</a> / <span>About</span></div>
+    <h1>Everything you need. One easy store.</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="ShopEasy fulfilment team packing orders">
+    </div>
+    <div class="about-copy reveal">
+      <span class="tag-label">OUR STORY</span>
+      <h2>Built by shoppers, for shoppers</h2>
+      <p>ShopEasy started in 2019 with a simple idea: online shopping shouldn't be complicated. We handpick products across electronics, fashion, footwear, and home goods, negotiate honest prices with our brand partners, and run a delivery network built for speed. Today, over 50,000 customers trust us for their everyday and occasional purchases — and we're just getting started.</p>
+      <div class="stat-grid">
+        <div class="stat-box"><strong data-counter="50" data-suffix="K+">0</strong><span>Happy Customers</span></div>
+        <div class="stat-box"><strong data-counter="10" data-suffix="K+">0</strong><span>Products</span></div>
+        <div class="stat-box"><strong data-counter="500" data-suffix="+">0</strong><span>Brands</span></div>
+        <div class="stat-box"><strong data-counter="4.8" data-suffix="/5">0</strong><span>Customer Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="tag-label">WHAT WE STAND FOR</span><h2>Our values</h2></div></div>
+    <div class="review-grid">
+      <div class="review-card reveal"><div class="promo-icon" style="background:#FFE7D6;margin-bottom:14px;">💰</div><h4 style="margin-bottom:8px;">Honest pricing</h4><p>No inflated "original" prices — every discount you see is real, and every deal is checked weekly.</p></div>
+      <div class="review-card reveal"><div class="promo-icon" style="background:#DFF3E6;margin-bottom:14px;">🚚</div><h4 style="margin-bottom:8px;">Reliable delivery</h4><p>A logistics network built to get orders to your door fast, with live tracking every step of the way.</p></div>
+      <div class="review-card reveal"><div class="promo-icon" style="background:#E3EAFB;margin-bottom:14px;">🔒</div><h4 style="margin-bottom:8px;">Secure by default</h4><p>Encrypted checkout, verified sellers, and a support team that actually picks up the phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="newsletter reveal">
+      <div><h3>Get the Best Deals in Your Inbox</h3><p>Subscribe and receive exclusive offers, discounts and new product updates.</p></div>
+      <form class="nl-form" id="newsletterForm">
+        <input type="email" placeholder="Enter your email address" aria-label="Email address" required>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+    <p class="nl-msg" id="nlMsg" style="text-align:right;max-width:var(--container);margin:10px auto 0;"></p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand"><span class="brand">🛍️ Shop<span>Easy</span></span><p>Quality products, honest prices, and reliable delivery — everything you need, in one easy store.</p><div class="footer-social"><a href="#">IG</a><a href="#">FB</a><a href="#">X</a><a href="#">YT</a></div></div>
+    <div class="footer-col"><h5>Quick Links</h5><a href="../index.html">Home</a><a href="products.html">Products</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h5>Customer Service</h5><a href="contact.html">Help Center</a><a href="contact.html">Shipping</a><a href="cart.html">Returns</a><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a></div>
+    <div class="footer-col"><h5>Follow Us</h5><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Twitter/X</a><a href="#">YouTube</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> ShopEasy. All Rights Reserved.</span><span>Built with HTML, CSS &amp; JavaScript</span></div>
+</footer>
+
+<div class="cart-drawer">
+  <div class="cd-head"><h3>Your Cart</h3><button class="close-btn" aria-label="Close cart">✕</button></div>
+  <div class="cd-items"></div>
+  <div class="cd-summary"></div>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

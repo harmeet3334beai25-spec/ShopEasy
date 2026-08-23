@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details — ShopEasy</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="../index.html" class="brand"><span class="bag-icon">🛍️</span>Shop<span>Easy</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn search-toggle" aria-label="Search">🔍</button>
+      <a class="icon-btn" href="products.html?wishlist=1" aria-label="Wishlist">♡<span class="count wish-count">0</span></a>
+      <a class="icon-btn cart-toggle" href="cart.html" aria-label="Cart">🛒<span class="count cart-count">0</span></a>
+      <div class="account-wrap">
+        <button class="icon-btn account-btn" aria-label="Account">👤</button>
+        <div class="account-menu"></div>
+      </div>
+      <button class="icon-btn hamburger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="search-flyout"><form><input type="text" placeholder="Search for laptops, shoes, watches…" aria-label="Search products"><button class="btn btn-primary btn-sm" type="submit">Search</button></form></div>
+</header>
+
+<div class="mobile-drawer">
+  <div class="drawer-top"><span class="brand" style="font-size:19px">🛍️ Shop<span>Easy</span></span><button class="close-btn" aria-label="Close menu">✕</button></div>
+  <a href="../index.html">Home</a><a href="products.html">Products</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a>
+</div>
+<div class="scrim"></div>
+
+<section class="page-hero" style="padding:26px 0;">
+  <div class="container"><div class="crumb"><a href="../index.html">Home</a> / <a href="products.html">Products</a> / <span id="crumbName">Product</span></div></div>
+</section>
+
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="pd-grid" id="pdRoot"></div>
+
+    <div class="pd-specs" id="pdSpecs"></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="tag-label">RELATED</span><h2>You May Also Like</h2></div></div>
+    <div class="product-grid" id="relatedGrid"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand"><span class="brand">🛍️ Shop<span>Easy</span></span><p>Quality products, honest prices, and reliable delivery — everything you need, in one easy store.</p><div class="footer-social"><a href="#">IG</a><a href="#">FB</a><a href="#">X</a><a href="#">YT</a></div></div>
+    <div class="footer-col"><h5>Quick Links</h5><a href="../index.html">Home</a><a href="products.html">Products</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h5>Customer Service</h5><a href="contact.html">Help Center</a><a href="contact.html">Shipping</a><a href="cart.html">Returns</a><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a></div>
+    <div class="footer-col"><h5>Follow Us</h5><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Twitter/X</a><a href="#">YouTube</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> ShopEasy. All Rights Reserved.</span><span>Built with HTML, CSS &amp; JavaScript</span></div>
+</footer>
+
+<div class="cart-drawer">
+  <div class="cd-head"><h3>Your Cart</h3><button class="close-btn" aria-label="Close cart">✕</button></div>
+  <div class="cd-items"></div>
+  <div class="cd-summary"></div>
+</div>
+
+<script src="../script.js"></script>
+<script>
+  const pid = parseInt(new URLSearchParams(location.search).get("id")) || PRODUCTS[0].id;
+  const product = PRODUCTS.find(p => p.id === pid) || PRODUCTS[0];
+  let selectedColor = 0, selectedSize = 0, qty = 1;
+
+  document.title = product.name + " — ShopEasy";
+  document.getElementById("crumbName").textContent = product.name;
+
+  function renderPD(){
+    const pct = discountPct(product.price, product.oldPrice);
+    document.getElementById("pdRoot").innerHTML = `
+      <div>
+        <div class="pd-main-img"><img id="pdMainImg" src="${product.thumbs[0]}" alt="${product.name}"></div>
+        <div class="pd-thumbs">
+          ${product.thumbs.map((t,i) => `<img src="${t}" class="${i===0?'active':''}" data-i="${i}" alt="${product.name} view ${i+1}">`).join("")}
+        </div>
+      </div>
+      <div>
+        <span class="pd-cat">${product.category}</span>
+        <h1 class="pd-name">${product.name}</h1>
+        <div class="pd-rating"><span class="stars" style="color:var(--amber)">${starString(product.rating)}</span> ${product.rating} · ${product.reviews} reviews</div>
+        <div class="pd-price-row"><span class="pd-price">${fmt(product.price)}</span><span class="pd-old">${fmt(product.oldPrice)}</span><span class="price-tag">${pct}% OFF</span></div>
+        <p class="pd-desc">${product.desc}</p>
+
+        ${product.colors.length ? `<div class="opt-group"><label>Color</label><div class="swatches" id="swatches">
+          ${product.colors.map((c,i) => `<span class="swatch ${i===0?'active':''}" data-i="${i}" style="background:${c}"></span>`).join("")}
+        </div></div>` : ""}
+
+        ${product.sizes.length ? `<div class="opt-group"><label>Size</label><div class="size-opts" id="sizeOpts">
+          ${product.sizes.map((s,i) => `<button class="${i===0?'active':''}" data-i="${i}">${s}</button>`).join("")}
+        </div></div>` : ""}
+
+        <div class="qty-row">
+          <label style="font-size:12.5px;font-weight:600;">Quantity</label>
+          <div class="qty-ctrl"><button id="pdMinus">−</button><span id="pdQty">1</span><button id="pdPlus">+</button></div>
+        </div>
+
+        <div class="pd-actions">
+          <button class="btn btn-primary" style="flex:1" id="pdAddCart">Add to Cart</button>
+          <button class="btn btn-dark" style="flex:1" id="pdBuyNow">Buy Now</button>
+          <button class="pc-wish ${Store.getWishlist().includes(product.id)?'active':''}" data-id="${product.id}" onclick="toggleWishlist(${product.id})" style="position:static;width:48px;height:48px;flex-shrink:0;border:1px solid var(--line);">${Store.getWishlist().includes(product.id)?'♥':'♡'}</button>
+        </div>
+
+        <div class="pd-meta">
+          <div>🚚 <span>Free delivery on orders above ₹999 · Usually ships in 1–2 business days</span></div>
+          <div>↩️ <span>Easy 7-day return &amp; exchange policy</span></div>
+          <div>🔒 <span>100% secure payment &amp; buyer protection</span></div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("pdSpecs").innerHTML = `
+      <h3 style="margin-bottom:18px;">Specifications</h3>
+      <table>
+        <tr><td>Category</td><td>${product.category}</td></tr>
+        <tr><td>Rating</td><td>${product.rating} / 5 (${product.reviews} reviews)</td></tr>
+        <tr><td>Available colors</td><td>${product.colors.length || "Single option"}</td></tr>
+        <tr><td>Available sizes</td><td>${product.sizes.length ? product.sizes.join(", ") : "One size"}</td></tr>
+        <tr><td>Warranty</td><td>1 year manufacturer warranty</td></tr>
+        <tr><td>Return policy</td><td>7-day free returns</td></tr>
+      </table>
+    `;
+
+    document.querySelectorAll(".pd-thumbs img").forEach(img => {
+      img.addEventListener("click", () => {
+        document.querySelectorAll(".pd-thumbs img").forEach(i => i.classList.remove("active"));
+        img.classList.add("active");
+        document.getElementById("pdMainImg").src = img.src;
+      });
+    });
+    document.querySelectorAll("#swatches .swatch").forEach(sw => {
+      sw.addEventListener("click", () => { document.querySelectorAll("#swatches .swatch").forEach(s=>s.classList.remove("active")); sw.classList.add("active"); });
+    });
+    document.querySelectorAll("#sizeOpts button").forEach(btn => {
+      btn.addEventListener("click", () => { document.querySelectorAll("#sizeOpts button").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); });
+    });
+    document.getElementById("pdMinus").addEventListener("click", () => { qty = Math.max(1, qty-1); document.getElementById("pdQty").textContent = qty; });
+    document.getElementById("pdPlus").addEventListener("click", () => { qty += 1; document.getElementById("pdQty").textContent = qty; });
+    document.getElementById("pdAddCart").addEventListener("click", () => addToCart(product.id, qty));
+    document.getElementById("pdBuyNow").addEventListener("click", () => { addToCart(product.id, qty); window.location.href = "checkout.html"; });
+  }
+
+  renderPD();
+  const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0,4);
+  const fallback = related.length ? related : PRODUCTS.filter(p => p.id !== product.id).slice(0,4);
+  renderProductGrid(document.getElementById("relatedGrid"), fallback);
+</script>
+</body>
+</html>
